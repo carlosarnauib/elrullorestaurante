@@ -2,7 +2,7 @@
 
 Sitio web del bar restaurante **El Rullo** (Jérica, Castellón), especializado en arroces con producto de proximidad.
 
-🌐 **Web:** https://elrullo.vercel.app
+**Web:** https://elrullo.vercel.app
 
 ## Qué incluye
 
