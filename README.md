@@ -45,7 +45,7 @@ https://drive.google.com/file/d/1642uNDH49iFs70OyLtUFxq5rb-BtwA1E/view?usp=drive
 | **Nombre y URL API externa** | Endpoint o servicio API público que consumirá la aplicación. Añadir el nombre y la url endpoint que usaréis en vuestro código. | OpenStreetMap:<br>https://nominatim.openstreetmap.org/search<br>Google fonts:<br>https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&display=swap<br>Web3forms:<br>https://api.web3forms.com/submit |
 | **Tipografía principal** | Elegir la tipografía para los títulos y encabezados (fuente y tamaños sugeridos). | Fraunces: H1 y H2 (Varios tamaños tanto para H1 como H2) |
 | **Tipografía secundaria** | Elegir la tipografía para los textos de párrafo y cuerpo de contenido. Su tamaño mínimo recomendado debe ser de 16px (1rem). | Work sans: 16px. |
-| **Repositorio GitHub** | Enlace URL del repositorio público en GitHub. | https://github.com/carlosarnauib/elrullo |
+| **Repositorio GitHub** | Enlace URL del repositorio público en GitHub. | https://github.com/carlosarnauib/elrullorestaurante |
 | **Despliegue Vercel** | Enlace URL público de la aplicación operativa en Vercel. (tarea 5) | https://elrullo.vercel.app |
 
 ## Declaración transparente de IA
