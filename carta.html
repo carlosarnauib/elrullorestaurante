@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carta de El Rullo, bar restaurante en Jérica (Castellón): arroces, tapas, carnes, pescados, hamburguesas y postres.">
+  <title>Carta | El Rullo, Jérica</title>
+
+  <link rel="icon" type="image/png" href="imagenes/elrullo_logo.png">
+
+  <!-- Tipografías: Fraunces (títulos) y Work Sans (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+ <script>
+  try {
+    var guardado = sessionStorage.getItem("tema");
+    if (guardado) document.documentElement.dataset.tema = guardado;
+  } catch (e) {}
+</script>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="carta.css">
+</head>
+<body>
+
+  <!-- CABECERA (igual que index.html) -->
+  <header class="cabecera">
+  <a href="index.html" class="cabecera__logo">
+    <img src="imagenes/elrullo_logo.png" alt="El Rullo, logotipo" width="64" height="64">
+  </a>
+
+  <nav class="menu" id="menu" aria-label="Menú principal">
+    <ul class="menu__lista">
+      <li><a href="index.html" class="menu__enlace menu__enlace--activo">Inicio</a></li>
+      <li><a href="carta.html" class="menu__enlace">Carta</a></li>
+      <li><a href="index.html#reservas" class="menu__enlace">Reservas</a></li>
+      <li><a href="#contacto" class="menu__enlace">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="cabecera__acciones">
+    <button id="tema-toggle" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+    <button id="menu-btn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="menu-fondo" id="menu-fondo"></div>
+</header>
+
+  <main class="carta">
+
+    <!-- ENCABEZADO DE LA CARTA -->
+    <section class="carta__intro">
+      <h1>Nuestra carta</h1>
+      <p>Cocina de producto y arroces hechos despacio, en paella y a fuego vivo.</p>
+
+      <nav class="carta__indice" aria-label="Secciones de la carta">
+        <a href="#arroces">Arroces</a>
+        <a href="#sugerencias">Sugerencias</a>
+        <a href="#tapas">Tapas</a>
+        <a href="#ensaladas">Ensaladas</a>
+        <a href="#hamburguesas">Hamburguesas</a>
+        <a href="#pescados">Pescados</a>
+        <a href="#carnes">Carnes</a>
+        <a href="#postres">Postres</a>
+        <a href="#cafes">Cafés</a>
+      </nav>
+    </section>
+
+    <div class="carta__contenido">
+
+      <!-- ARROCES -->
+      <section class="carta__seccion" id="arroces">
+        <h2>Arroces</h2>
+        <p class="carta__nota">Todos nuestros arroces se sirven por encargo. Pedido mínimo: 2 raciones. Paella valenciana: mínimo 4 raciones.</p>
+        <ul class="carta__lista">
+          <li class="plato"><span class="plato__nombre">Arroz de bogavante</span><span class="plato__precio">19,50 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Arroz de cangrejo azul</span><span class="plato__precio">13,50 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Arroz de carabineros</span><span class="plato__precio">22,00 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Arroz de cigalitas y ortigas de mar</span><span class="plato__precio">18,50 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Arroz de marisco</span><span class="plato__precio">16,00 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Arroz de pato, setas y foie</span><span class="plato__precio">16,00 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Arroz de pulpo con habitas</span><span class="plato__precio">16,00 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Arroz de verduras</span><span class="plato__precio">14,00 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Arroz del señoret</span><span class="plato__precio">16,00 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Arroz negro</span><span class="plato__precio">16,00 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Fideuá de marisco</span><span class="plato__precio">16,00 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Fideuá de pato, setas y foie</span><span class="plato__precio">16,00 €/ración</span></li>
+          <li class="plato"><span class="plato__nombre">Paella valenciana</span><span class="plato__precio">14,00 €/ración</span><p class="plato__desc">Mínimo 4 personas.</p></li>
+          <li class="plato"><span class="plato__nombre">Arròs amb fessols, naps y ànec</span><span class="plato__precio">13,50 €/ración</span></li>
+        </ul>
+      </section>
+
+      <!-- SUGERENCIAS -->
+      <section class="carta__seccion" id="sugerencias">
+        <h2>Sugerencias</h2>
+        <ul class="carta__lista">
+          <li class="plato"><span class="plato__nombre">Berenjena en tempura con miel</span><span class="plato__precio">8,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Taco de papada a baja temperatura con crema de piquillo</span><span class="plato__precio">7 €</span></li>
+          <li class="plato"><span class="plato__nombre">Jamón ibérico cebo de campo (100 g)</span><span class="plato__precio">18 €</span></li>
+          <li class="plato"><span class="plato__nombre">Anchoas López serie oro 00 (8 ud.)</span><span class="plato__precio">28 €</span></li>
+          <li class="plato"><span class="plato__nombre">Pulpo a la plancha con crema de boniato y zanahoria</span><span class="plato__precio">9,50 €/100 g</span></li>
+          <li class="plato"><span class="plato__nombre">Gamba roja fresca GG</span><span class="plato__precio">24,50 €/100 g</span></li>
+          <li class="plato"><span class="plato__nombre">Pepino de mar o espardenyes</span><span class="plato__precio">25 €/100 g</span></li>
+          <li class="plato"><span class="plato__nombre">Figatell de carne</span><span class="plato__precio">5 €/ud.</span></li>
+          <li class="plato"><span class="plato__nombre">Vieira (media concha)</span><span class="plato__precio">3 €/ud.</span></li>
+          <li class="plato"><span class="plato__nombre">Tartar de atún rojo Balfegó</span><span class="plato__precio">17,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Tataki de atún rojo Balfegó</span><span class="plato__precio">18,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Lenguado de playa</span><span class="plato__precio">80 €/kg</span></li>
+          <li class="plato"><span class="plato__nombre">Kokotxas de bacalao al pil pil</span><span class="plato__precio">21 €</span></li>
+          <li class="plato"><span class="plato__nombre">Parpatana de atún Balfegó a la plancha</span><span class="plato__precio">9 €/100 g</span></li>
+          <li class="plato"><span class="plato__nombre">Ventresca de atún Balfegó</span><span class="plato__precio">12 €/100 g</span></li>
+          <li class="plato"><span class="plato__nombre">Ostra francesa n.º 2</span><span class="plato__precio">4,80 €/ud.</span></li>
+          <li class="plato"><span class="plato__nombre">Torreznos de Soria</span><span class="plato__precio">9,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Carrillada de bravo cordobesa</span><span class="plato__precio">21 €</span></li>
+          <li class="plato"><span class="plato__nombre">Terrina de carrillada de ternera y rabo (200 g)</span><span class="plato__precio">24 €</span></li>
+          <li class="plato"><span class="plato__nombre">Solomillo de vaca madurada</span><span class="plato__precio">24 €</span></li>
+        </ul>
+      </section>
+
+      <!-- TAPAS -->
+      <section class="carta__seccion" id="tapas">
+        <h2>Tapas</h2>
+        <ul class="carta__lista">
+          <li class="plato"><span class="plato__nombre">All y pebre</span><span class="plato__precio">15,50 €</span><p class="plato__desc">Por encargo.</p></li>
+          <li class="plato"><span class="plato__nombre">Boquerones con olivas</span><span class="plato__precio">8,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Calamar a la andaluza</span><span class="plato__precio">12,50 €</span><p class="plato__desc">200 g.</p></li>
+          <li class="plato"><span class="plato__nombre">Chipirón a la plancha</span><span class="plato__precio">12,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Clóchinas</span><span class="plato__precio">11,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Gambita roja frita</span><span class="plato__precio">10,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Oreja adobada</span><span class="plato__precio">9,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Patatas bravas</span><span class="plato__precio">7,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Puntilla</span><span class="plato__precio">9,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Rabo de cerdo</span><span class="plato__precio">9,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Sepia de playa</span><span class="plato__precio">15,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Tellina</span><span class="plato__precio">17,00 €</span></li>
+        </ul>
+      </section>
+
+      <!-- ENSALADAS -->
+      <section class="carta__seccion" id="ensaladas">
+        <h2>Ensaladas</h2>
+        <ul class="carta__lista">
+          <li class="plato"><span class="plato__nombre">Rulla</span><span class="plato__precio">13,00 €</span><p class="plato__desc">Tomate Raf con bonito y anchoas.</p></li>
+          <li class="plato"><span class="plato__nombre">Teresa</span><span class="plato__precio">12,50 €</span><p class="plato__desc">Mezclum de lechugas, tomate cherry, jamón a la plancha y queso de cabra.</p></li>
+          <li class="plato"><span class="plato__nombre">Valenciana</span><span class="plato__precio">12,50 €</span><p class="plato__desc">Lechuga, tomate, cebolla, atún, espárragos y aceitunas.</p></li>
+        </ul>
+      </section>
+
+      <!-- HAMBURGUESAS -->
+      <section class="carta__seccion" id="hamburguesas">
+        <h2>Hamburguesas</h2>
+        <ul class="carta__lista">
+          <li class="plato"><span class="plato__nombre">Dry Age</span><span class="plato__precio">16,00 €</span><p class="plato__desc">Vaca rubia gallega de 200 g con 120 días de maduración, queso cheddar, guanciale crujiente, cebolla crujiente, pepinillos, lechuga, salsa barbacoa casera y patatas.</p></li>
+          <li class="plato"><span class="plato__nombre">Jericana</span><span class="plato__precio">15,00 €</span><p class="plato__desc">Doble carne de vaca rubia gallega de 170 g con 120 días de maduración, queso cheddar, jamón york, cebolla, tomate, lechuga y patatas.</p></li>
+          <li class="plato"><span class="plato__nombre">Rulla</span><span class="plato__precio">15,00 €</span><p class="plato__desc">Carne de vaca de 200 g con 120 días de maduración, queso cheddar, tomate, lechuga y patatas.</p></li>
+          <li class="plato"><span class="plato__nombre">Suprema</span><span class="plato__precio">15,00 €</span><p class="plato__desc">Doble carne de vaca rubia gallega de 170 g con 120 días de maduración, queso cheddar, bacon, tomate, lechuga, pepinillos y patatas.</p></li>
+        </ul>
+      </section>
+
+      <!-- PESCADOS -->
+      <section class="carta__seccion" id="pescados">
+        <h2>Pescados</h2>
+        <ul class="carta__lista">
+          <li class="plato"><span class="plato__nombre">Bacalao salvaje de Alaska</span><span class="plato__precio">16,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Calamar de playa</span><span class="plato__precio">23,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Sepia de playa</span><span class="plato__precio">17,00 €</span></li>
+        </ul>
+      </section>
+
+      <!-- CARNES -->
+      <section class="carta__seccion" id="carnes">
+        <h2>Carnes</h2>
+        <ul class="carta__lista">
+          <li class="plato"><span class="plato__nombre">½ paletilla de cordero a baja temperatura</span><span class="plato__precio">24,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Carrillada de cerdo en salsa</span><span class="plato__precio">12,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Chuletas de cordero</span><span class="plato__precio">16,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Costilla de cerdo Duroc con barbacoa a baja temperatura</span><span class="plato__precio">17,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Embutido</span><span class="plato__precio">12,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Entrecot de vaca madurada</span><span class="plato__precio">26,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Lomo</span><span class="plato__precio">11,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Pechuga</span><span class="plato__precio">11,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Ternera</span><span class="plato__precio">14,50 €</span></li>
+        </ul>
+      </section>
+
+      <!-- POSTRES -->
+      <section class="carta__seccion" id="postres">
+        <h2>Postres</h2>
+        <ul class="carta__lista">
+          <li class="plato"><span class="plato__nombre">Tarta de queso donostiarra</span><span class="plato__precio">7,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Tarta coulant</span><span class="plato__precio">7,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Bizcocho de pera con helado de merengada</span><span class="plato__precio">7,00 €</span></li>
+        </ul>
+      </section>
+
+      <!-- CAFÉS -->
+      <section class="carta__seccion" id="cafes">
+        <h2>Cafés</h2>
+        <ul class="carta__lista">
+          <li class="plato"><span class="plato__nombre">Bombón</span><span class="plato__precio">1,70 €</span></li>
+          <li class="plato"><span class="plato__nombre">Café con leche</span><span class="plato__precio">1,70 €</span></li>
+          <li class="plato"><span class="plato__nombre">Carajillo de baileys</span><span class="plato__precio">2,10 €</span></li>
+          <li class="plato"><span class="plato__nombre">Carajillo de coñac</span><span class="plato__precio">1,80 €</span></li>
+          <li class="plato"><span class="plato__nombre">Carajillo de whisky</span><span class="plato__precio">2,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Carajillo quemado</span><span class="plato__precio">2,10 €</span></li>
+          <li class="plato"><span class="plato__nombre">Colacao</span><span class="plato__precio">1,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Cortado</span><span class="plato__precio">1,50 €</span></li>
+          <li class="plato"><span class="plato__nombre">Espresso</span><span class="plato__precio">1,30 €</span></li>
+          <li class="plato"><span class="plato__nombre">Infusión</span><span class="plato__precio">1,40 €</span></li>
+          <li class="plato"><span class="plato__nombre">Infusión helada</span><span class="plato__precio">2,00 €</span></li>
+          <li class="plato"><span class="plato__nombre">Vaso de leche</span><span class="plato__precio">1,30 €</span></li>
+        </ul>
+      </section>
+
+      <!-- AVISO -->
+      <aside class="carta__aviso">
+        <h2>A tener en cuenta</h2>
+        <p>Se aconseja reservar con antelación, tanto para mesa en el interior como en la terraza.</p>
+        <p>La mesa se utilizará solo en la franja horaria indicada en la reserva.</p>
+        <a href="index.html#reservas" class="boton boton--oscuro">Reservar mesa</a>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA (igual que index.html) -->
+  <footer class="pie" id="contacto">
+    <div class="pie__columnas">
+
+      <section class="pie__bloque">
+        <h2>Dónde estamos</h2>
+        <address>
+          Bar Restaurante El Rullo<br>
+          Plaza de la Libertad, 1<br>
+          12450 Jérica, Castellón
+        </address>
+
+        <iframe class="pie__mapa"
+          title="Mapa de la ubicación de El Rullo en Jérica"
+          src="https://www.openstreetmap.org/export/embed?bbox=-0.5731827020645143%2C39.91222359255896%2C-0.5702483654022218%2C39.91349089622825&amp;layer=mapnik&amp;marker=39.91285724732465%2C-0.5717155337333679"
+          loading="lazy"></iframe>
+        <a class="pie__enlace-mapa" href="https://www.openstreetmap.org/?mlat=39.912857&amp;mlon=-0.571716#map=19/39.912857/-0.571716" target="_blank" rel="noopener">Ver mapa más grande</a>
+      </section>
+      <section class="pie__bloque">
+        <h2>Contacto</h2>
+        <ul class="pie__lista">
+          <li>Teléfono: 964 129 217</a></li>
+          <li>Correo: <a href="mailto:elrullorestaurante@gmail.com">elrullorestaurante@gmail.com</a></li>
+          <li>Horario:</li>
+          <li>Jueves de 12:00 a 24:00</li>
+          <li>Viernes de 12:00 a 24:00</li>
+          <li>Sábado de 12:00 a 24:00</li>
+          <li>Domingo de 12:00 a 17:00</li>
+        </ul>
+      </section>
+
+      <section class="pie__bloque">
+        <h2>Síguenos</h2>
+        <ul class="pie__lista">
+          <li><a href="https://www.instagram.com/elrullojerica/?hl=es" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </section>
+
+      <section class="pie__bloque">
+        <h2>Información legal</h2>
+        <ul class="pie__lista">
+          <li><a href="legal.html">Términos y condiciones</a></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <p class="pie__copy">&copy; 2026 El Rullo. Todos los derechos reservados.</p>
+  </footer>
+  <script src="tema.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>
