@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="El Rullo, bar restaurante en Jérica (Castellón) especializado en arroces con producto de proximidad y de primera calidad.">
+  <title>El Rullo | Arroces en Jérica, Castellón</title>
+  <link rel="icon" type="image/png" href="imagenes/elrullo_logo.png">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+  try {
+    var guardado = sessionStorage.getItem("tema");
+    if (guardado) document.documentElement.dataset.tema = guardado;
+  } catch (e) {}
+</script>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="cabecera">
+    <a href="index.html" class="cabecera__logo">
+      <img src="imagenes/elrullo_logo.png" alt="El Rullo, logotipo" width="64" height="64">
+    </a>
+
+    <nav class="menu" id="menu" aria-label="Menú principal">
+      <ul class="menu__lista">
+        <li><a href="index.html" class="menu__enlace menu__enlace--activo">Inicio</a></li>
+        <li><a href="carta.html" class="menu__enlace">Carta</a></li>
+        <li><a href="#reservas" class="menu__enlace">Reservas</a></li>
+        <li><a href="#contacto" class="menu__enlace">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="cabecera__acciones">
+    <button id="tema-toggle" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+    <button id="menu-btn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="menu-fondo" id="menu-fondo"></div>
+  </header>
+
+  <main>
+
+    <!-- PORTADA (imagen de fondo + texto) -->
+    <section class="portada" id="inicio">
+      <div class="portada__contenido">
+        <h1 class="portada__titulo">Arroces de Jérica con producto de aquí</h1>
+        <p class="portada__texto">
+          En El Rullo cocinamos el arroz despacio, en paella y a fuego vivo,
+          con ingredientes de proximidad y de primera calidad.
+          Te esperamos en nuestra terraza.
+        </p>
+        <a href="#reservas" class="boton">Reservar mesa</a>
+      </div>
+      <div class="portada__galeria">
+    <img src="imagenes/tartar_atun.jpg" alt="Tartar de atún" class="galeria__imagen">
+    <img src="imagenes/tataki.jpg" alt="Tataki de atún" class="galeria__imagen">
+    <img src="imagenes/arroz_pato.jpeg" alt="Arroz recién hecho en paella" class="galeria__imagen galeria__imagen--grande">
+  </div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section class="reservas" id="reservas">
+      <div class="reservas__imagen">
+        <img src="imagenes/fondo_inicio.jpg" alt="Paella de marisco con langostinos y mejillones, junto a entrantes y vino" width="1920" height="1080">
+      </div>
+
+      <div class="reservas__formulario">
+        <h2>Reserva tu mesa</h2>
+        <p>Rellena el formulario y te confirmaremos la reserva lo antes posible.</p>
+
+        <form id="formReserva" method="post" class="formulario">
+
+            <input type="hidden" name="access_key" value="910ed4e5-9b98-4bab-a49c-6196ebe0effe">
+            <input type="hidden" name="subject" value="Nueva reserva en El Rullo">
+            <input type="hidden" name="from_name" value="Web El Rullo">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+          <fieldset class="formulario__grupo">
+            <legend>Tus datos</legend>
+
+            <label for="nombre">Nombre y apellidos</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. María García" required>
+
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ej. 600 123 456" required>
+
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+          </fieldset>
+
+          <fieldset class="formulario__grupo">
+            <legend>Tu reserva</legend>
+
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" name="fecha" required>
+
+            <label for="hora">Hora</label>
+            <select id="hora" name="hora" required>
+              <option value="">Elige una hora</option>
+              <option value="13:30">13:30</option>
+              <option value="14:00">14:00</option>
+              <option value="14:30">14:30</option>
+              <option value="15:00">15:00</option>
+              <option value="21:00">21:00</option>
+              <option value="21:30">21:30</option>
+            </select>
+
+            <label for="comensales">Número de comensales</label>
+            <input type="number" id="comensales" name="comensales" min="1" max="20" value="2" required>
+
+            <p class="formulario__etiqueta">¿Dónde prefieres sentarte?</p>
+            <div class="formulario__opciones">
+              <label class="formulario__opcion">
+                <input type="radio" name="zona" value="terraza" checked> Terraza
+              </label>
+              <label class="formulario__opcion">
+                <input type="radio" name="zona" value="interior"> Interior
+              </label>
+            </div>
+
+            <label for="comentarios">Comentarios (alergias, tronas, celebraciones…)</label>
+            <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+          </fieldset>
+
+          <label class="formulario__opcion formulario__opcion--legal">
+            <input type="checkbox" name="terminos" required>
+            He leído y acepto los <a href="legal.html">términos y condiciones</a>
+          </label>
+
+          <button type="submit" class="boton boton--oscuro">Enviar reserva</button>
+          <p id="mensaje" class="formulario__mensaje"></p>
+        </form> 
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie" id="contacto">
+    <div class="pie__columnas">
+
+      <section class="pie__bloque">
+        <h2>Dónde estamos</h2>
+        <address>
+          Bar Restaurante El Rullo<br>
+          Plaza de la Libertad, 1<br>
+          12450 Jérica, Castellón
+        </address>
+
+        <!-- Mapa interactivo de OpenStreetMap -->
+        <iframe class="pie__mapa"
+          title="Mapa de la ubicación de El Rullo en Jérica"
+          src="https://www.openstreetmap.org/export/embed?bbox=-0.5731827020645143%2C39.91222359255896%2C-0.5702483654022218%2C39.91349089622825&amp;layer=mapnik&amp;marker=39.91285724732465%2C-0.5717155337333679"
+          loading="lazy"></iframe>
+        <a class="pie__enlace-mapa" href="https://www.openstreetmap.org/?mlat=39.912857&amp;mlon=-0.571716#map=19/39.912857/-0.571716" target="_blank" rel="noopener">Ver mapa más grande</a>
+      </section>
+
+      <section class="pie__bloque">
+        <h2>Contacto</h2>
+        <ul class="pie__lista">
+          <li>Teléfono: 964 129 217</a></li>
+          <li>Correo: <a href="mailto:elrullorestaurante@gmail.com">elrullorestaurante@gmail.com</a></li>
+          <li>Horario:</li>
+          <li>Jueves de 12:00 a 24:00</li>
+          <li>Viernes de 12:00 a 24:00</li>
+          <li>Sábado de 12:00 a 24:00</li>
+          <li>Domingo de 12:00 a 17:00</li>
+        </ul>
+      </section>
+
+      <section class="pie__bloque">
+        <h2>Síguenos</h2>
+        <ul class="pie__lista">
+          <li><a href="https://www.instagram.com/elrullojerica/?hl=es" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </section>
+
+      <section class="pie__bloque">
+        <h2>Información legal</h2>
+        <ul class="pie__lista">
+          <li><a href="legal.html">Términos y condiciones</a></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <p class="pie__copy">&copy; 2026 El Rullo. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="form.js"></script>
+  <script src="tema.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>
