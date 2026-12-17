@@ -1,0 +1,618 @@
+/* El Rullo · Hoja de estilos principal
+   Color principal: negro carbón #121212
+   Color secundario: crema lino #efece4 */
+
+/* Variables */
+:root {
+  --carbon: #121212;
+  --lino: #efece4;
+  --lino-oscuro: #dcd7ca;
+  --gris: #5a5750;
+
+  /* Colores que cambian con el tema (modo claro por defecto) */
+  --fondo: #efece4;
+  --texto: #121212;
+  --borde: #dcd7ca;
+  --campo: #f8f6f1;
+  --suave: #5a5750;
+
+  --fuente-titulos: "Fraunces", Georgia, serif;
+  --fuente-texto: "Work Sans", Arial, sans-serif;
+}
+
+/* Modo oscuro elegido a mano */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #121212;
+  --texto: #efece4;
+  --borde: #2e2e2e;
+  --campo: #1d1d1d;
+  --suave: #b3afa4;
+}
+
+/* Modo oscuro automático si el sistema lo usa y no se ha elegido nada */
+/* @media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) {
+    color-scheme: dark;
+    --fondo: #121212;
+    --texto: #efece4;
+    --borde: #2e2e2e;
+    --campo: #1d1d1d;
+    --suave: #b3afa4;
+  }
+}
+
+/*Anclajes con menú fijo */
+html {
+  scroll-padding-top: 6rem;
+}
+
+/* Reset CSS */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--fondo);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Foco visible para quien navega con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
+/* Botones */
+.boton {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--carbon);
+  background-color: var(--lino);
+  border: 2px solid var(--lino);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.boton:hover {
+  background-color: transparent;
+  color: var(--lino);
+}
+
+.boton--oscuro {
+  color: var(--fondo);
+  background-color: var(--texto);
+  border-color: var(--texto);
+}
+
+.boton--oscuro:hover {
+  background-color: transparent;
+  color: var(--texto);
+}
+
+/* Cabecera y menú */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem 2rem;
+  background-color: var(--fondo);
+  border-bottom: 1px solid var(--borde);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.cabecera__logo img {
+  width: 64px;
+  height: 64px;
+}
+
+.menu__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.menu__enlace {
+  padding-bottom: 0.25rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.menu__enlace:hover,
+.menu__enlace--activo {
+  border-bottom-color: var(--texto);
+}
+
+/* Modo oscuro o claro */
+.tema-toggle,
+#tema-toggle {
+  padding: 0.3rem 0.6rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid var(--texto);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* Portada */
+.portada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  min-height: 80vh;
+  padding: 4rem 5%;
+  /* Capa oscura sobre la foto para que el texto se lea bien */
+  background-image:
+    linear-gradient(rgba(18, 18, 18, 0.62), rgba(18, 18, 18, 0.62)),
+    url("imagenes/elrullo_terraza.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--lino);
+}
+
+.portada__contenido {
+  max-width: 38rem;
+  flex: 1 1 380px;
+}
+
+.portada__titulo {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+.portada__texto {
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+}
+
+.portada__galeria {
+  flex: 1 1 420px;
+  width: 100%;
+  max-width: 550px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* dos columnas */
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background-color: rgba(18, 18, 18, 0.55);
+  border: 1px solid rgba(239, 236, 228, 0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+
+.galeria__imagen {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Las dos primeras: columna izquierda y cuadradas */
+.galeria__imagen:nth-child(1),
+.galeria__imagen:nth-child(2) {
+  grid-column: 1;
+  aspect-ratio: 1 / 1;
+}
+
+/* La tercera: columna derecha, ocupa las dos filas (rectangular hacia arriba) */
+.galeria__imagen:nth-child(3) {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  height: 0;
+  min-height: 100%;
+}
+
+/* Reservas */
+.reservas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--fondo);
+}
+
+.reservas__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reservas__formulario {
+  max-width: 40rem;
+  padding: 4rem 3rem;
+}
+
+.reservas__formulario h2 {
+  margin-bottom: 0.5rem;
+  font-size: 2.25rem;
+}
+
+.reservas__formulario > p {
+  margin-bottom: 2rem;
+  color: var(--suave);
+}
+
+/* Formulario */
+.formulario__grupo {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--texto);
+  border-radius: 2px;
+}
+
+.formulario__grupo legend {
+  padding: 0 0.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.formulario label,
+.formulario__etiqueta {
+  display: block;
+  margin: 1rem 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.formulario input[type="text"],
+.formulario input[type="tel"],
+.formulario input[type="email"],
+.formulario input[type="date"],
+.formulario input[type="number"],
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  color: var(--texto);
+  background-color: var(--campo);
+  border: 1px solid var(--texto);
+  border-radius: 2px;
+}
+
+.formulario textarea {
+  resize: vertical;
+}
+
+.formulario__opciones {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Las opciones (radio y casilla) llevan la etiqueta en línea */
+.formulario .formulario__opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.formulario .formulario__opcion--legal {
+  margin-bottom: 1.5rem;
+}
+
+.formulario input[type="radio"],
+.formulario input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--texto);
+}
+
+/* Pie de página */
+.pie {
+  padding: 3.5rem 2rem 1.5rem;
+  color: var(--lino);
+  background-color: var(--carbon);
+  border-top: 1px solid var(--borde);
+}
+
+.pie__columnas {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  max-width: 75rem;
+  margin: 0 auto;
+}
+
+.pie__bloque h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.pie address {
+  margin-bottom: 1rem;
+  font-style: normal;
+}
+
+.pie__lista li {
+  margin-bottom: 0.5rem;
+}
+
+.pie a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.pie a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.pie__mapa {
+  width: 100%;
+  height: 180px;
+  border: 1px solid var(--lino);
+  border-radius: 2px;
+}
+
+.pie__enlace-mapa {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.pie__copy {
+  max-width: 75rem;
+  margin: 2.5rem auto 0;
+  padding-top: 1.25rem;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(239, 236, 228, 0.3);
+}
+
+/* Adaptación a tablet */
+@media (max-width: 960px) {
+  .reservas {
+    grid-template-columns: 1fr;
+  }
+
+  .reservas__imagen img {
+    height: 320px;
+  }
+
+  .reservas__formulario {
+    max-width: none;
+    padding: 3rem 2rem;
+  }
+
+  .pie__columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Adaptación a tablet */
+@media (max-width: 600px) {
+  .cabecera {
+    justify-content: center;
+    padding: 0.75rem 1rem;
+  }
+
+  .menu__lista {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .portada {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 2.5rem;
+  }
+
+  .portada__contenido {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .portada__galeria{
+    flex: none;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .reservas{
+    grid-template-columns: 1fr;
+  }
+
+  .reservas__imagen img{
+    height: 320px;
+  }
+
+  .reservas__formulario {
+    max-width: none;
+    padding: 3rem 2rem;
+  }
+
+  .pie__columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Adaptación a móvil */
+@media (max-width: 600px) {
+  .cabecera {
+    justify-content: center;
+    padding: 0.75rem 1rem;
+  }
+
+  .menu__lista {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .portada {
+    min-height: auto;     /* La altura crece según el contenido para hacer scroll natural */
+    padding: 2.5rem 1.25rem;
+    gap: 2rem;
+  }
+
+  .portada__galeria {
+    max-width: 100%;      /* Ocupa todo el ancho disponible del móvil */
+  }
+
+  .reservas__formulario {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .pie__columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Menú 3 líneas (todos los tamaños) */
+.cabecera {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+}
+
+.cabecera__acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;   /* para que los botones queden por encima del panel */
+  z-index: 4;
+}
+
+/* Botón de las 3 líneas */
+.menu-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-btn span {
+  display: block;
+  width: 1.6rem;
+  height: 2px;
+  background-color: var(--texto);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Las 3 líneas se transforman en una X */
+.menu-btn[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-btn[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.menu-btn[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Panel lateral: escondido a la derecha, fuera de la pantalla */
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(75vw, 20rem);
+  padding: 5.5rem 2rem 2rem;
+  background-color: var(--fondo);
+  border-left: 1px solid var(--borde);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.15);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
+  z-index: 3;
+}
+
+.menu.abierto {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.menu__lista {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  font-size: 1.1rem;
+}
+
+/* Fondo oscuro detrás del panel */
+.menu-fondo {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+  z-index: 1;
+}
+
+.menu-fondo.abierto {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* En pantallas pequeñas, menos margen lateral en la cabecera */
+@media (max-width: 600px) {
+  .cabecera {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Si el usuario ha pedido menos animaciones en su sistema, se quitan */
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu-fondo,
+  .menu-btn span {
+    transition: none;
+  }
+}
