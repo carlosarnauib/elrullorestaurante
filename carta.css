@@ -1,0 +1,147 @@
+/* El Rullo · Hoja de estilos de carta.html
+   Color principal: negro carbón #121212
+   Color secundario: crema lino #efece4 */
+
+.carta {
+  background-color: var(--fondo);   /* crema lino */
+  color: var(--texto);              /* negro carbón */
+  font-family: "Work Sans", sans-serif;
+}
+
+/* Encabezado de la carta */
+.carta__intro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 2rem;
+  text-align: center;
+}
+
+.carta__intro h1 {
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  margin: 0 0 0.75rem;
+}
+
+.carta__intro p {
+  margin: 0 auto 1.75rem;
+  max-width: 55ch;
+  font-size: 1.1rem;
+}
+
+/* Índice de secciones */
+.carta__indice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.carta__indice a {
+  padding: 0.4rem 1rem;
+  border: 1px solid;
+  border-radius: 999px;
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.carta__indice a:hover,
+.carta__indice a:focus-visible {
+  background-color: var(--texto);
+  color: var(--fondo);
+}
+
+/* Contenido*/
+.carta__contenido {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 4rem;
+}
+
+.carta__seccion {
+  padding-top: 2.5rem;
+  scroll-margin-top: 6rem;   /* para que la cabecera no tape el título al saltar */
+}
+
+.carta__seccion h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 1.9rem;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--texto);
+}
+
+.carta__nota {
+  margin: 0 0 1rem;
+  font-style: italic;
+}
+
+/* Platos */
+.carta__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plato {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.plato__nombre {
+  font-weight: 600;
+  flex: 1 1 60%;
+}
+
+.plato__precio {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.plato__desc {
+  flex-basis: 100%;
+  margin: 0;
+  max-width: 70ch;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Aviso final */
+.carta__aviso {
+  margin-top: 3.5rem;
+  padding: 2rem;
+  background-color: #121212;
+  color: #efece4;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.carta__aviso h2 {
+  font-family: "Fraunces", serif;
+  margin: 0 0 1rem;
+}
+
+.carta__aviso p {
+  margin: 0 auto 0.75rem;
+  max-width: 55ch;
+}
+
+/* El botón oscuro se invierte para verse sobre fondo negro */
+.carta__aviso .boton {
+  margin-top: 0.75rem;
+  background-color: #efece4;
+  color: #121212;
+}
+
+/* Móvil */
+@media (max-width: 600px) {
+  .plato__nombre {
+    flex-basis: 100%;
+  }
+}
